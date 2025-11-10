@@ -255,5 +255,181 @@ namespace Donut
             double factor = 1.0 - R / d;
             return new Vec3(p.x * factor, p.y * factor, p.z).Norm();
         }
+        static public Vec3 Cross(Vec3 a, Vec3 b)
+        {
+            return new Vec3(
+                a.y * b.z - a.z * b.y,
+                a.z * b.x - a.x * b.z,
+                a.x * b.y - a.y * b.x
+            );
+        }
+
+        static public double PlaneIntersect(Vec3 ro, Vec3 rd, Vec3 p0, Vec3 n)
+        {
+            double denom = Scalar(n, rd);
+            if (Math.Abs(denom) > 1e-6)
+            {
+                return Scalar(p0 - ro, n) / denom;
+            }
+            return -1;
+        }
+
+        static public bool PointInTriangle(Vec3 p, Vec3 a, Vec3 b, Vec3 c)
+        {
+            Vec3 v0 = b - a;
+            Vec3 v1 = c - a;
+            Vec3 v2 = p - a;
+            double dot00 = Scalar(v0, v0);
+            double dot01 = Scalar(v0, v1);
+            double dot02 = Scalar(v0, v2);
+            double dot11 = Scalar(v1, v1);
+            double dot12 = Scalar(v1, v2);
+            double denom = dot00 * dot11 - dot01 * dot01;
+            if (Math.Abs(denom) < 1e-6) return false;
+            double invDenom = 1 / denom;
+            double u = (dot11 * dot02 - dot01 * dot12) * invDenom;
+            double v = (dot00 * dot12 - dot01 * dot02) * invDenom;
+            return (u >= 0) && (v >= 0) && (u + v <= 1);
+        }
+
+        static public double PyramidIntersect(Vec3 ro, Vec3 rd, double s, double h)
+        {
+            double minT = 1e20;
+            Vec3 apex = new Vec3(0, 0, h);
+
+            // Base
+            Vec3 baseP0 = new Vec3(0, 0, 0);
+            Vec3 baseN = new Vec3(0, 0, -1);
+            double t = PlaneIntersect(ro, rd, baseP0, baseN);
+            if (t > 0)
+            {
+                Vec3 hit = ro + rd * t;
+                if (Math.Abs(hit.x) <= s && Math.Abs(hit.y) <= s)
+                {
+                    minT = Math.Min(minT, t);
+                }
+            }
+
+            // Side 1 (+x)
+            Vec3 b1 = new Vec3(s, s, 0);
+            Vec3 b2 = new Vec3(s, -s, 0);
+            Vec3 side1N = Cross(b2 - apex, b1 - apex); // Order for outward
+            t = PlaneIntersect(ro, rd, apex, side1N);
+            if (t > 0)
+            {
+                Vec3 hit = ro + rd * t;
+                if (PointInTriangle(hit, apex, b1, b2))
+                {
+                    minT = Math.Min(minT, t);
+                }
+            }
+
+            // Side 2 (-x)
+            Vec3 b3 = new Vec3(-s, s, 0);
+            Vec3 b4 = new Vec3(-s, -s, 0);
+            Vec3 side2N = Cross(b3 - apex, b4 - apex); // Order for outward
+            t = PlaneIntersect(ro, rd, apex, side2N);
+            if (t > 0)
+            {
+                Vec3 hit = ro + rd * t;
+                if (PointInTriangle(hit, apex, b3, b4))
+                {
+                    minT = Math.Min(minT, t);
+                }
+            }
+
+            // Side 3 (+y)
+            Vec3 side3N = Cross(b1 - apex, b3 - apex);
+            t = PlaneIntersect(ro, rd, apex, side3N);
+            if (t > 0)
+            {
+                Vec3 hit = ro + rd * t;
+                if (PointInTriangle(hit, apex, b1, b3))
+                {
+                    minT = Math.Min(minT, t);
+                }
+            }
+
+            // Side 4 (-y)
+            Vec3 side4N = Cross(b2 - apex, b4 - apex);
+            t = PlaneIntersect(ro, rd, apex, side4N);
+            if (t > 0)
+            {
+                Vec3 hit = ro + rd * t;
+                if (PointInTriangle(hit, apex, b2, b4))
+                {
+                    minT = Math.Min(minT, t);
+                }
+            }
+
+            return (minT < 1e20) ? minT : -1.0;
+        }
+
+        public static Vec3 PyramidNormal(Vec3 p, double s, double h)
+        {
+            double eps = 1e-4;
+            Vec3 apex = new Vec3(0, 0, h);
+            Vec3 center = new Vec3(0, 0, h * 0.5);
+
+            // Base
+            Vec3 baseN = new Vec3(0, 0, -1);
+            Vec3 baseP0 = new Vec3(0, 0, 0);
+            if (Math.Abs(Scalar(p - baseP0, baseN)) < eps && Math.Abs(p.x) <= s + eps && Math.Abs(p.y) <= s + eps)
+            {
+                Vec3 n = baseN.Norm();
+                if (Scalar(n, p - center) < 0) n = n * -1;
+                return n;
+            }
+
+            // Side 1 (+x)
+            Vec3 b1 = new Vec3(s, s, 0);
+            Vec3 b2 = new Vec3(s, -s, 0);
+            Vec3 v1 = b1 - apex;
+            Vec3 v2 = b2 - apex;
+            Vec3 side1N = Cross(v2, v1);
+            if (Math.Abs(Scalar(p - apex, side1N)) < eps && PointInTriangle(p, apex, b1, b2))
+            {
+                Vec3 n = side1N.Norm();
+                if (Scalar(n, p - center) < 0) n = n * -1;
+                return n;
+            }
+
+            // Side 2 (-x)
+            Vec3 b3 = new Vec3(-s, s, 0);
+            Vec3 b4 = new Vec3(-s, -s, 0);
+            v1 = b3 - apex;
+            v2 = b4 - apex;
+            Vec3 side2N = Cross(v1, v2);
+            if (Math.Abs(Scalar(p - apex, side2N)) < eps && PointInTriangle(p, apex, b3, b4))
+            {
+                Vec3 n = side2N.Norm();
+                if (Scalar(n, p - center) < 0) n = n * -1;
+                return n;
+            }
+
+            // Side 3 (+y)
+            v1 = b1 - apex;
+            v2 = b3 - apex;
+            Vec3 side3N = Cross(v1, v2);
+            if (Math.Abs(Scalar(p - apex, side3N)) < eps && PointInTriangle(p, apex, b1, b3))
+            {
+                Vec3 n = side3N.Norm();
+                if (Scalar(n, p - center) < 0) n = n * -1;
+                return n;
+            }
+
+            // Side 4 (-y)
+            v1 = b2 - apex;
+            v2 = b4 - apex;
+            Vec3 side4N = Cross(v1, v2);
+            if (Math.Abs(Scalar(p - apex, side4N)) < eps && PointInTriangle(p, apex, b2, b4))
+            {
+                Vec3 n = side4N.Norm();
+                if (Scalar(n, p - center) < 0) n = n * -1;
+                return n;
+            }
+
+            return new Vec3(0, 0, 0);
+        }
     }
 }

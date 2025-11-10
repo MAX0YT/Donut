@@ -6,3 +6,10 @@ D:\ЗРЯ Я ТУДА ПОЛЕЗ\donut\Donut\Donut\obj\Debug\Donut.csproj.CoreCo
 D:\ЗРЯ Я ТУДА ПОЛЕЗ\donut\Donut\Donut\obj\Debug\Donut.exe
 D:\ЗРЯ Я ТУДА ПОЛЕЗ\donut\Donut\Donut\obj\Debug\Donut.pdb
 D:\ЗРЯ Я ТУДА ПОЛЕЗ\donut\Donut\Donut\obj\Debug\Donut.exe.config
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\bin\Debug\Donut.exe.config
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\bin\Debug\Donut.exe
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\bin\Debug\Donut.pdb
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\obj\Debug\Donut.csproj.AssemblyReference.cache
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\obj\Debug\Donut.csproj.CoreCompileInputs.cache
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\obj\Debug\Donut.exe
+C:\Users\valov\Desktop\Новая папка\Donut\Donut\Donut\obj\Debug\Donut.pdb

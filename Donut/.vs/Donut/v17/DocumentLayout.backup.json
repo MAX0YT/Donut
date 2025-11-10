@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\\u0417\u0420\u042F \u042F \u0422\u0423\u0414\u0410 \u041F\u041E\u041B\u0415\u0417\\donut\\Donut\\",
+  "WorkspaceRootPath": "C:\\Users\\valov\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\Donut\\Donut\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{44E7882B-A65F-46D0-856A-7AC9E33FC308}|Donut\\Donut.csproj|d:\\\u0437\u0440\u044F \u044F \u0442\u0443\u0434\u0430 \u043F\u043E\u043B\u0435\u0437\\donut\\donut\\donut\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{44E7882B-A65F-46D0-856A-7AC9E33FC308}|Donut\\Donut.csproj|c:\\users\\valov\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\donut\\donut\\donut\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{44E7882B-A65F-46D0-856A-7AC9E33FC308}|Donut\\Donut.csproj|solutionrelative:donut\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{44E7882B-A65F-46D0-856A-7AC9E33FC308}|Donut\\Donut.csproj|d:\\\u0437\u0440\u044F \u044F \u0442\u0443\u0434\u0430 \u043F\u043E\u043B\u0435\u0437\\donut\\donut\\donut\\vec2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{44E7882B-A65F-46D0-856A-7AC9E33FC308}|Donut\\Donut.csproj|c:\\users\\valov\\desktop\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\donut\\donut\\donut\\vec2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{44E7882B-A65F-46D0-856A-7AC9E33FC308}|Donut\\Donut.csproj|solutionrelative:donut\\vec2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -24,26 +24,26 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "Vec2.cs",
-              "DocumentMoniker": "D:\\\u0417\u0420\u042F \u042F \u0422\u0423\u0414\u0410 \u041F\u041E\u041B\u0415\u0417\\donut\\Donut\\Donut\\Vec2.cs",
+              "DocumentMoniker": "C:\\Users\\valov\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\Donut\\Donut\\Donut\\Vec2.cs",
               "RelativeDocumentMoniker": "Donut\\Vec2.cs",
-              "ToolTip": "D:\\\u0417\u0420\u042F \u042F \u0422\u0423\u0414\u0410 \u041F\u041E\u041B\u0415\u0417\\donut\\Donut\\Donut\\Vec2.cs",
+              "ToolTip": "C:\\Users\\valov\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\Donut\\Donut\\Donut\\Vec2.cs",
               "RelativeToolTip": "Donut\\Vec2.cs",
-              "ViewState": "AgIAAGsAAAAAAAAAAAAkwH4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACkBAAAAAAAAAAAmwLABAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-09T14:39:44.837Z",
+              "WhenOpened": "2025-11-10T04:36:33.508Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "D:\\\u0417\u0420\u042F \u042F \u0422\u0423\u0414\u0410 \u041F\u041E\u041B\u0415\u0417\\donut\\Donut\\Donut\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\valov\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\Donut\\Donut\\Donut\\Program.cs",
               "RelativeDocumentMoniker": "Donut\\Program.cs",
-              "ToolTip": "D:\\\u0417\u0420\u042F \u042F \u0422\u0423\u0414\u0410 \u041F\u041E\u041B\u0415\u0417\\donut\\Donut\\Donut\\Program.cs",
+              "ToolTip": "C:\\Users\\valov\\Desktop\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\Donut\\Donut\\Donut\\Program.cs",
               "RelativeToolTip": "Donut\\Program.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAowCoAAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACUAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-09T13:24:46.254Z",
+              "WhenOpened": "2025-11-10T04:23:04.015Z",
               "EditorCaption": ""
             }
           ]
